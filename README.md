@@ -53,6 +53,19 @@ $ echo $?
 4
 ```
 
+On native Windows, run these in PowerShell instead. The `python app` commands
+are unchanged; `Copy-Item` replaces `cp`, and `$LASTEXITCODE` replaces `$?`,
+which in PowerShell is only `True` or `False`.
+
+```powershell
+Copy-Item fixtures/habits.json habits-example.json
+python app add habits-example.json walk
+python app check habits-example.json walk --date 2026-01-01
+python app stats habits-example.json --as-of 2026-01-01
+python app check habits-example.json read --date 2026-01-01
+echo $LASTEXITCODE
+```
+
 ## CLI
 
 ```text
